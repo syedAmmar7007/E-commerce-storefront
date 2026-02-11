@@ -50,7 +50,6 @@ const Login = () => {
         </h1>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-          {/* Email */}
           <div>
             <label className="block text-sm text-white/80 mb-2">Email</label>
             <input
@@ -66,7 +65,6 @@ const Login = () => {
             )}
           </div>
 
-          {/* Password */}
           <div>
             <label className="block text-sm text-white/80 mb-2">Password</label>
             <input
@@ -82,7 +80,6 @@ const Login = () => {
             )}
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={loading}
@@ -96,7 +93,6 @@ const Login = () => {
           </button>
         </form>
 
-        {/* Signup Link */}
         <p className="text-center text-white/80 mt-6">
           Don’t have an account?{" "}
           <Link

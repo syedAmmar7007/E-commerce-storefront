@@ -3,42 +3,26 @@ import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../fire-base-config/fireBaseConfig";
 import ProductCard from "../component/product-card";
 import CategoryFilter from "../component/category";
+import { useCart } from "../store/cart-context";
 
 const Dashboard = () => {
   const [products, setProducts] = useState([]);
   const [category, setCategory] = useState("all");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(""); // ✅ FIX
+  const { addToCart } = useCart(); // use global addToCart
 
   useEffect(() => {
     const fetchProducts = async () => {
       setLoading(true);
-      setError("");
-
-      try {
-        const ref = collection(db, "products");
-
-        const q =
-          category === "all"
-            ? ref
-            : query(ref, where("category", "==", category));
-
-        const snap = await getDocs(q);
-
-        setProducts(
-          snap.docs.map((doc) => ({
-            id: doc.id,
-            ...doc.data(),
-          })),
-        );
-      } catch (err) {
-        console.error(err);
-        setError("Failed to load products");
-      } finally {
-        setLoading(false);
-      }
+      const ref = collection(db, "products");
+      const q =
+        category === "all"
+          ? ref
+          : query(ref, where("category", "==", category));
+      const snap = await getDocs(q);
+      setProducts(snap.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
+      setLoading(false);
     };
-
     fetchProducts();
   }, [category]);
 
@@ -57,18 +41,14 @@ const Dashboard = () => {
         <CategoryFilter selected={category} setSelected={setCategory} />
 
         {loading && <p className="text-[#427A43]">Loading products...</p>}
-        {error && <p className="text-red-600 font-medium">{error}</p>}
-
-        {!loading && !error && products.length === 0 && (
-          <p className="text-[#427A43]">
-            No products available in this category
-          </p>
-        )}
-
-        {!loading && !error && products.length > 0 && (
+        {!loading && products.length > 0 && (
           <div className="grid gap-10 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                addToCart={addToCart}
+              />
             ))}
           </div>
         )}
