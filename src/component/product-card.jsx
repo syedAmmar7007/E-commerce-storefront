@@ -1,31 +1,4 @@
-import { addDoc, collection } from "firebase/firestore";
-import { db } from "../fire-base-config/fireBaseConfig";
-import { useAuth } from "../store/Ecomerce-store";
-import { useCart } from "../store/cart-context";
-
-
 const ProductCard = ({ product,addToCart }) => {
-  const { user } = useAuth();
-
-
-const { fetchCart } = useCart();
-
-// const addToCart = async () => {
-//   if (!user) return alert("Login first!");
-
-//   const cartRef = collection(db, "carts", user.uid, "items");
-//   await addDoc(cartRef, {
-//     productId: product.id,
-//     title: product.title,
-//     price: product.price,
-//     image: product.image,
-//     quantity: 1,
-//     addedAt: new Date(),
-//   });
-
-//   alert("✅ Added to cart!");
-//   fetchCart(); // 🔥 refresh cart
-// };
 
   return (
     <div className="group bg-white rounded-3xl overflow-hidden border border-[#427A43]/20 hover:shadow-2xl transition-all duration-300">

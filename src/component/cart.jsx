@@ -56,7 +56,6 @@ const Cart = () => {
         <h1 className="text-4xl font-bold text-[#005F02] mb-8">Your Cart</h1>
 
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Product List */}
           <div className="flex-1 space-y-4">
             {items.map((item) => (
               <div
@@ -92,7 +91,6 @@ const Cart = () => {
             ))}
           </div>
 
-          {/* Summary */}
           <div className="w-full lg:w-1/3">
             <CartSummary items={items} />
           </div>

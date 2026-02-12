@@ -15,34 +15,45 @@ const Header = () => {
           E-Shop
         </Link>
 
-        {/* Cart */}
-        <Link
-          to="/cart"
-          className="relative px-4 py-2 rounded-full bg-[#005F02] text-white font-semibold hover:bg-[#427A43] transition flex items-center gap-2"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-            className="w-6 h-6"
+        {/* Right actions */}
+        <div className="flex items-center gap-4">
+          {/* Profile */}
+          <Link
+            to="/profile"
+            className="px-4 py-2 rounded-full border border-[#005F02] text-[#005F02] font-semibold hover:bg-[#005F02] hover:text-white transition"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-6-9v9"
-            />
-          </svg>
+            Profile
+          </Link>
 
-          <span>Cart</span>
+          {/* Cart */}
+          <Link
+            to="/cart"
+            className="relative px-4 py-2 rounded-full bg-[#005F02] text-white font-semibold hover:bg-[#427A43] transition flex items-center gap-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+              className="w-6 h-6"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-6-9v9"
+              />
+            </svg>
 
-          {cartItems.length > 0 && (
-            <span className="absolute -top-2 -right-2 bg-red-600 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">
-              {cartItems.length}
-            </span>
-          )}
-        </Link>
+            <span>Cart</span>
+
+            {cartItems.length > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-600 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">
+                {cartItems.length}
+              </span>
+            )}
+          </Link>
+        </div>
       </div>
     </header>
   );

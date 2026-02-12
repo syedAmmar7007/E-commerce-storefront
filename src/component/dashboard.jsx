@@ -9,7 +9,7 @@ const Dashboard = () => {
   const [products, setProducts] = useState([]);
   const [category, setCategory] = useState("all");
   const [loading, setLoading] = useState(true);
-  const { addToCart } = useCart(); // use global addToCart
+  const { addToCart } = useCart(); 
 
   useEffect(() => {
     const fetchProducts = async () => {

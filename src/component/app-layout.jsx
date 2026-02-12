@@ -1,5 +1,3 @@
-// src/layout/AppLayout.jsx
-
 import Header from "../component/header";
 import { Outlet } from "react-router";
 

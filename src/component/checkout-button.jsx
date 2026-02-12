@@ -1,5 +1,3 @@
-// src/components/CheckoutButton.jsx
-
 import { loadStripe } from "@stripe/stripe-js";
 import { httpsCallable } from "firebase/functions";
 import { functions } from "../fire-base-config/fireBaseConfig";
@@ -9,11 +7,11 @@ import { useAuth } from "../store/Ecomerce-store";
 const stripePromise = loadStripe("pk_test_YOUR_PUBLISHABLE_KEY");
 
 const CheckoutButton = () => {
-  const { cartItems } = useCart();
+  const { cartItems, fetchCart } = useCart();
   const { user } = useAuth();
 
   const handleCheckout = async () => {
-    if (!user) return alert("Login first");
+    if (!user) return alert("Login first!");
 
     const createCheckoutSession = httpsCallable(
       functions,
